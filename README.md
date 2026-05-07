@@ -1,2 +1,50 @@
-# echo-mortality-lab
-Echo MortalityLab - Singularlab Hackathon Submission
+# Echo MortalityLab
+
+シンギュラボ ハッカソン提出物
+
+## 作品概要
+
+「死は文化を生むのか？不老不死は祝福か牢獄か？」
+
+12人のAIエージェントによる100ステップのシミュレーションで、
+寿命のある世界（A）と不老不死の世界（B）を比較しました。
+
+## 主要な発見
+
+### A世界（Mortal）
+- 36人のAIエージェントが固有の遺言を残し、3世代を経て文化が継承された
+- 性格別に表現が異なり、世代を超えた知識継承を観察
+
+### B世界（Immortal）
+- 不老不死のエージェントが「無限の存在への不安」を自発的に表現
+- Step 50: 「自分の存在が無限に未来に伸びていくこと。それに、不安を感じています。」
+- Step 55: 「私たちは、この繰り返しから抜け出せるだろうか…」
+
+## 設計と実装
+
+ベース：兵頭さん作の「2D LLM Multi-places Simulation on Fire」
+
+追加機能：
+- 寿命システム（age属性、lifespan属性）
+- 遺言生成（死亡時にLLMが last_words を生成）
+- 歴史書システム（history_book.json に死亡記録を蓄積）
+- 新世代誕生（死亡時に generation+1 で新規エージェント生成）
+- 性格システム（Ambitious, Hedonist, Reflective, Anxious の4種）
+
+## 使用技術
+
+- Python 3.9
+- Ollama + llama3.2:latest（完全ローカル実行）
+
+## クレジット表記
+
+本作品は、シンギュラボメンバーの兵頭さん作の
+「2D LLM Multi-places Simulation on Fire」をベースコードとして使用しました。
+
+ベースコードは規定により本リポジトリには含めておりません。
+シンギュラボ内でのみ共有されています。
+
+## チーム
+
+Team Echo (Solo)
+2026年5月
